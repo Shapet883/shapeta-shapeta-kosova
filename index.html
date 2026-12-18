@@ -3,18 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
- 
 <title>ÇUBRELI CHESS KOSOVA</title>
 <style>
 #gameResult {
 font-size: 10px;
 font-weight: bold;
-margin: 14px 0;f
+margin: 14px 0;
 padding: 10px 22px;
 display: inline-block;
 border: 2px solid #ffffff;
 border-radius: 14px; 
- 
 background: #333333;
 color: #ffffff;
 min-height: 20px;
@@ -31,7 +29,7 @@ body {
  font-family: Arial, sans-serif;
  text-align: center;
 }
-      h1 {
+     h1 {
     margin: 20px 0;
     font-size: 25px;
     font-weight: bold;
@@ -226,7 +224,6 @@ right: auto;
  #newGameButton {
     width: 45px;
     height: 37px;
-    margin: 10px 0 20px 0;
     padding: 0;
     font-size: 22px;
     font-weight: bold;
@@ -372,20 +369,28 @@ user-select: none !important;
     left: 50% !important;
     transform: translate(-50%, -50%) !important;
     z-index: 999999 !important;
+
     display: block !important;
-    width: max-content !important;
-    max-width: none !important;
-    background: rgba(90, 90, 90, 0.90) !important;
+    width: min(340px, calc(100vw - 30px)) !important;
+    box-sizing: border-box !important;
+
+    background: #171717 !important;
     color: #fff !important;
-    border: 3px solid red !important;
-    outline: 2px solid #D4AF37 !important;
-    outline-offset: 3px !important;
-    box-shadow: 0 0 8px rgba(212, 175, 55, 0.45) !important;
-    border-radius: 8px !important;
-    padding: 12px 25px !important;
+
+    border: 4px solid #ff2222 !important;
+    outline: none !important;
+
+    box-shadow: 0 0 14px rgba(255, 0, 0, 0.35) !important;
+    border-radius: 12px !important;
+
+    padding: 20px 14px !important;
     font-size: 25px !important;
     font-weight: bold !important;
-    white-space: nowrap !important;
+
+    white-space: normal !important;
+    text-align: center !important;
+    line-height: 1.4 !important;
+
     pointer-events: none !important;
 }
  .square {
@@ -411,14 +416,6 @@ user-select: none !important;
     background: #ddd3c4 !important;
     opacity: 1 !important;
     filter: none !important;
-}
-
-.light.last-move,
-.dark.last-move {
-    background: #d6a96c !important;
-    box-shadow:
-        inset 0 0 0 4px #d6a96c !important,
-        inset 0 0 12px rgba(214, 169, 108, 0.55) !important;
 }
 
 .dark {
@@ -515,19 +512,8 @@ overflow-y: auto;
     border-radius: 8px !important;
     box-shadow: 0 0 3px rgba(0, 204, 68, 0.35) !important;
 }
-#blackFirstMove.first-move-danger,
-#whiteFirstMove.first-move-danger {
-    color: #fff !important;
-    background: #222 !important;
-    border: 2px solid #ff2222 !important;
-    font-weight: bold;
-    text-shadow:
-        0 0 4px #ff2222;
-    box-shadow:
-        0 0 7px rgba(255, 34, 34, 0.9),
-        0 0 12px rgba(255, 34, 34, 0.5);
-}
-.main-title {
+
+ .main-title {
     font-size: 21px;
     transform: none;
     padding: 0;
@@ -581,18 +567,12 @@ line-height: 1;
         0 0 12px rgba(255, 34, 34, 0.5);
 }
 .main-title {
-    font-size: 21px;
     padding: 0 4px;
 }
 
 .main-title strong {
     margin: 0 4px;
     white-space: nowrap;
-}
-
-.title-flag {
-    width: 38px;
-    height: 27px;
 }
 
 #subtitle {
@@ -850,9 +830,7 @@ min-height: 130px;
 width: 100%;
 box-sizing: border-box;
 justify-content: flex-start;
-: 0;
 margin-right: 0;
-padding-left: 0px;
 }
 .main-title .title-flag:first-of-type {
  margin-left: 0;
@@ -900,15 +878,6 @@ padding-left: 0px;
     color: #fff !important;
 }
 
- @media (max-width: 600px) {
-
-    #moveHistory {
-        border: 2px solid #ffffff !important;
-        border-radius: 10px !important;
-    }
-
-}
-   
 @media (min-width: 601px) {
     #blackClock,
     #whiteClock {
@@ -987,7 +956,7 @@ padding-left: 0px;
     color: #28a745 !important;
 position: relative;
 left: 70px;
-top: 15px;
+top: 25px;
 }
 
 #newGameButton span {
@@ -1018,7 +987,6 @@ top: 15px;
    
 #board {
     grid-area: board;
-    position: relative;
     justify-self: center !important;
     box-sizing: border-box !important;
 }
@@ -1049,16 +1017,9 @@ top: 15px;
     box-sizing: border-box;
     margin: 0 auto !important;
 }
-#clockBoardArea.clock-flipped #blackFirstMove {
-    grid-area: whiteFirst;
-}
 
 #clockBoardArea.clock-flipped #blackClock {
     grid-area: whiteClock;
-}
-
-#clockBoardArea.clock-flipped #whiteFirstMove {
-    grid-area: blackFirst;
 }
 
 #clockBoardArea.clock-flipped #whiteClock {
@@ -1083,25 +1044,12 @@ top: 15px;
     font-weight: normal !important;
     box-shadow: none !important;
 }
-#blackFirstMove {
- grid-area: blackClock; 
-}
-
 .light.selected,
 .dark.selected {
     background: rgba(255, 215, 80, 0.55) !important;
     box-shadow:
         inset 0 0 0 3px rgba(255, 255, 255, 0.75),
         inset 0 0 10px rgba(0, 0, 0, 0.25) !important;
-}
-#blackClock,
-#whiteClock {
-    justify-self: center !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    position: relative !important;
-    left: 75px !important;
-    transform: none !important;
 }
 
 /* RREGULLIMI I ORËVE KUR TABELA RROTULLOHET */
@@ -1118,43 +1066,11 @@ top: 15px;
     border: 1px solid #00cc44 !important;
     box-shadow: 0 0 3px rgba(0, 204, 68, 0.35) !important;
 }
-
-/* RREGULLIMI I POZICIONIT 25 SEKONDA */
-#blackFirstMove,
-#whiteFirstMove {
-    position: relative !important;
-left: 150px !important;
-    transform: none !important;
-    width: 28px !important;
-    margin: 0 !important;
-    justify-self: center !important;
-    align-self: center !important;
 }
-
-#blackFirstMove {
-    grid-area: blackFirst;
-}
-
-#whiteFirstMove {
-    grid-area: whiteFirst;
-}
-}
-
 /* ALARMI I KUQ - VETËM KOMPJUTER */
 @media (min-width: 601px) {
-
-    /* 25 SEKONDAT E FUNDIT */
-    #whiteFirstMove.first-move-danger,
-    #blackFirstMove.first-move-danger {
-        color: #ff2222 !important;
-        font-weight: normal !important;
-        text-shadow: none !important;
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    /* 10 SEKONDAT E FUNDIT TË ORËS 5-MINUTËSHE */
+   
+ /* 10 SEKONDAT E FUNDIT TË ORËS 5-MINUTËSHE */
     #whiteClock.clock-danger,
     #blackClock.clock-danger {
         background: #000000 !important;
@@ -1163,13 +1079,8 @@ left: 150px !important;
         text-shadow: none !important;
     }
 } 
-/* FSHEHJA E LEVIZJEVE VETEM NE TELEFON */
-@media (max-width: 600px) {
-    #moveHistory {
-        display: none !important;
-    }
-}
-/* RREGULLIMI I ORËVE - VETËM KOMPJUTER */
+
+ /* RREGULLIMI I ORËVE - VETËM KOMPJUTER */
 @media (min-width: 769px) {
 
     #clockBoardArea {
@@ -1190,12 +1101,11 @@ left: 150px !important;
         margin: 20px auto !important;
     }
 
-    #board {
-        flex: 0 0 520px !important;
-        margin: 0  !important;
-    }
-
-    #sidePanel {
+#board {
+    flex: 0 0 520px !important;
+    margin: 0 !important;
+}   
+ #sidePanel {
         display: flex !important;
         flex-direction: column !important;
         flex: 0 0 300px !important;
@@ -1237,7 +1147,7 @@ left: 150px !important;
     justify-content: center !important;
     gap: 8px !important;
     width: max-content !important;
-    margin-left: 360px !important;
+    margin-left: 430px !important;
     padding: 0 !important;
 }
 
@@ -1293,14 +1203,6 @@ border-radius: 8px !important;
         color: #ff2222 !important;
     }
 
-    /* ALARMI I KUQ - ORA 5-MINUTËSHE */
-    #whiteClock.clock-danger,
-    #blackClock.clock-danger {
-        background: #000000 !important;
-        color: #ff2222 !important;
-        font-weight: normal !important;
-        text-shadow: none !important;
-    }
    /* PAMJA E ORËS AKTIVE SI NË TELEFON */
     #blackClock.clock-active,
     #whiteClock.clock-active {
@@ -1386,12 +1288,7 @@ border-radius: 8px !important;
         background: rgba(90, 90, 90, 0.90) !important;
    }
  }
- @media (max-width: 600px) {
-    #whiteClock.clock-active,
-    #blackClock.clock-active {
-        border: 2px solid #00cc44 !important;
-    }
-}
+ 
 /* PROFILI I LOJTARIT – PROVË */
 #playerProfilePanel {
     box-sizing: border-box;
@@ -1476,7 +1373,7 @@ border-radius: 8px !important;
 /* BUTONI REGJISTROHU – VETËM KOMPJUTERI */
 @media (min-width: 769px) {
     #openPlayerAccount {
-        display: flex !important;
+        display: none !important;
         flex-direction: row !important;
         flex-wrap: nowrap !important;
         align-items: center !important;
@@ -1503,7 +1400,24 @@ border-radius: 8px !important;
         box-shadow: 0 0 3px rgba(212,175,55,0.35) !important;
     }
 }
- 
+/* KUTIA E REGJISTRIMIT – VETËM TELEFON */
+@media (max-width: 600px) {
+    #playerAccountArea #playerAccount {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+
+        width: 300px !important;
+        max-width: calc(100vw - 30px) !important;
+        max-height: 85vh !important;
+        overflow-y: auto !important;
+
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        z-index: 100000 !important;
+    }
+} 
 /* SHIRITAT E LOJTAREVE - VETEM KOMPJUTERI */
 @media (min-width: 769px) {
 
@@ -1538,7 +1452,7 @@ border-radius: 8px !important;
     }
 
     #whitePlayerProfile {
-        background: #F2F0E9 !important;
+        background: #DEDAD0 !important;
         color: #171717 !important;
     }
 
@@ -1557,7 +1471,7 @@ border-radius: 8px !important;
         height: 18px !important;
         min-width: 18px !important;
         box-sizing: border-box !important;
-        border: 2px solid #D4AF37 !important;
+        border: 3px solid #D4AF37 !important;
         border-radius: 50% !important;
         background: transparent !important;
         margin-left: auto !important;
@@ -1687,6 +1601,231 @@ justify-content: center !important;
         grid-area: blackClock !important;
     }
 }
+/* 25 SEKONDAT BRENDA KUTISE SE ORES - VETEM TELEFON */
+@media (max-width: 600px) {
+
+    /* KUTITE E ORAVE */
+    #clockBoardArea > #blackClockArea,
+    #clockBoardArea > #whiteClockArea {
+        display: block !important;
+        position: relative !important;
+        width: 150px !important;
+        min-width: 150px !important;
+        max-width: 150px !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px !important;
+        margin: 8px auto !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        left: 100px !important;
+        transform: none !important;
+        scale: 1 !important;
+        overflow: visible !important;
+    }
+
+    #clockBoardArea > #blackClockArea {
+        grid-area: blackClock !important;
+    }
+
+    #clockBoardArea > #whiteClockArea {
+        grid-area: whiteClock !important;
+    }
+
+    /* KUR TABELA RROTULLOHET */
+    #clockBoardArea.clock-flipped > #blackClockArea {
+        grid-area: whiteClock !important;
+    }
+
+    #clockBoardArea.clock-flipped > #whiteClockArea {
+        grid-area: blackClock !important;
+    }
+
+    /* ORA 05:00 */
+    #blackClockArea > #blackClock,
+    #whiteClockArea > #whiteClock {
+        display: flex !important;
+        position: absolute !important;
+        left: 0 !important;
+        right: auto !important;
+        top: 0 !important;
+        bottom: auto !important;
+        width: 150px !important;
+        min-width: 150px !important;
+        max-width: 150px !important;
+        height: 44px !important;
+        margin: 0 !important;
+        padding: 6px 0 6px 25px !important;
+        box-sizing: border-box !important;
+        transform: none !important;
+        scale: 0.55 1 !important;
+        transform-origin: center center !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        border: 2px solid #D4AF37 !important;
+        border-radius: 8px !important;
+        background: #333 !important;
+        color: #fff !important;
+        font-size: 40px !important;
+        line-height: 1 !important;
+        font-weight: bold !important;
+        text-align: left !important;
+        white-space: nowrap !important;
+        z-index: 1 !important;
+    }
+
+    /* 25 SEKONDAT BRENDA KUTISE */
+    #blackClockArea > #blackFirstMove,
+    #whiteClockArea > #whiteFirstMove {
+        display: block !important;
+        position: absolute !important;
+        left: auto !important;
+        right: 34px !important;
+        top: 50% !important;
+        bottom: auto !important;
+        transform: translateY(-50%) !important;
+        width: 28px !important;
+        min-width: 28px !important;
+        max-width: 28px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        font-size: 18px !important;
+        font-weight: bold !important;
+        line-height: 1 !important;
+        text-align: center !important;
+        color: #fff !important;
+        background: transparent !important;
+        border: 0 !important;
+        z-index: 3 !important;
+        white-space: nowrap !important;
+    }
+
+    /* ORA AKTIVE */
+    #blackClockArea > #blackClock.clock-active,
+    #whiteClockArea > #whiteClock.clock-active {
+        background: #000 !important;
+        border: 1px solid #00cc44 !important;
+        box-shadow: 0 0 3px rgba(0, 204, 68, 0.35) !important;
+    }
+
+    /* ALARMI I 25 SEKONDAVE */
+    #blackClockArea > #blackFirstMove.first-move-danger,
+    #whiteClockArea > #whiteFirstMove.first-move-danger {
+        color: #fff !important;
+        background: #222 !important;
+        border: 2px solid #ff2222 !important;
+        font-weight: bold !important;
+    }
+
+    /* 10 SEKONDAT E FUNDIT TE ORES */
+    #blackClockArea > #blackClock.clock-active.clock-danger,
+    #whiteClockArea > #whiteClock.clock-active.clock-danger {
+        background: #000 !important;
+        color: #ff2222 !important;
+        border: 2px solid #D4AF37 !important;
+    }
+}
+/* PROFILET E LOJTAREVE - VETEM TELEFON */
+@media (max-width: 600px) {
+
+    #clockBoardArea > #blackClockArea > #blackPlayerProfile,
+    #clockBoardArea > #whiteClockArea > #whitePlayerProfile {
+        display: flex !important;
+        position: absolute !important;
+        left: auto !important;
+        right: calc(100% - 25px) !important;
+        top: 0 !important;
+        transform: none !important;
+
+        width: min(46vw, 230px) !important;
+        height: 44px !important;
+
+        margin: 0 !important;
+        padding: 4px 6px !important;
+        box-sizing: border-box !important;
+
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 5px !important;
+
+        border: 2px solid #D4AF37 !important;
+        border-radius: 8px !important;
+        white-space: nowrap !important;
+        z-index: 5 !important;
+    }
+
+    #blackPlayerProfile {
+        background: #171717 !important;
+        color: white !important;
+    }
+
+    #whitePlayerProfile {
+        background: #DEDAD0 !important;
+        color: #171717 !important;
+    }
+
+    .player-score-circle {
+        width: 17px !important;
+        height: 17px !important;
+        min-width: 17px !important;
+        border: 3px solid #D4AF37 !important;
+        border-radius: 50% !important;
+        margin-left: auto !important;
+    }
+
+    #blackPlayerPoints,
+    #whitePlayerPoints {
+        font-size: 13px !important;
+        color: inherit !important;
+    }
+}
+/* HYJNESHA - VETEM KOMPJUTER */
+@media (min-width: 769px) {
+    #chessRulesButton {
+        translate: 0 -6px !important;
+    }
+}
+/* QENDERZIMI I TITULLIT - KOMPJUTER */
+@media (min-width: 700px) {
+    body > h1.main-title {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 5px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    body > h1.main-title .title-flag:last-of-type {
+        margin-right: 0 !important;
+    }
+}
+/* BUTONI MENAXHIMI - VETËM KOMPJUTER */
+@media (min-width: 601px) {
+    #gameManagementButton {
+     position: fixed;
+     left: calc(50% -  300px);
+     top: 82%;
+     translate: 15px 0;
+     transform: translateY(-50%);
+     z-index: 99999;
+    }
+}
+
+ /* BUTONI MENAXHIMI - VETËM TELEFON */
+@media (max-width: 600px) {
+    #gameManagementButton {
+        position: fixed;
+        left: 10px;
+        top: 52%;
+        transform: translateY(-50%);
+        z-index: 99999;
+    }
+}
 
 </style>
 </head>
@@ -1756,7 +1895,7 @@ border-radius:12px;
             ♟️ LLOGARIA E LOJTARIT
         </h3>
 
-        <input id="playerName" type="text"
+        <input id="playerRegisterName" type="text"
             placeholder="Emri i lojtarit"
             style="width:90%;padding:10px;margin:6px;">
 
@@ -1801,8 +1940,39 @@ border-radius:12px;
     </section>
 
 </div>
+<button id="gameManagementButton"
+        title="MENAXHIMI I LOJËS"
+        style="
+            width:52px;
+            height:52px;
+            padding:3px;
+            background:#171717;
+            border:2px solid #D4AF37;
+            border-radius:9px;
+            cursor:pointer;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        ">
+    <span style="
+        position:relative;
+        display:inline-block;
+        font-size:39px;
+        line-height:1;
+        color:#D4AF37;
+        text-shadow:1px 1px 2px #fff0a0, 2px 2px 3px #000;
+    ">♞
+        <span style="
+            position:absolute;
+            right:-7px;
+            bottom:-3px;
+            font-size:17px;
+            color:#D4AF37;
+        ">⚙</span>
+    </span>
+</button>
  <div id="board"></div>
-
+ 
 <div id="sidePanel">
 
 <button id="resignButton"><span style="font-size:27px; display:inline-block; position:relative; top:4px;">🏳️</span></button>
@@ -1960,13 +2130,18 @@ function updateFirstMoveClock() {
 
     } else {
 
-    whiteCount.style.display =
-        !whiteFirstMoveDone && whiteTurn ? "block" : "none";
+   whiteCount.style.setProperty(
+    "display",
+    !whiteFirstMoveDone && whiteTurn ? "block" : "none",
+    "important"
+);
 
-    blackCount.style.display =
-        !blackFirstMoveDone && !whiteTurn ? "block" : "none";
+blackCount.style.setProperty(
+    "display",
+    !blackFirstMoveDone && !whiteTurn ? "block" : "none",
+    "important"
+);
 }
-
     whiteCount.classList.toggle(
         "first-move-danger",
         !whiteFirstMoveDone &&
@@ -1998,8 +2173,43 @@ function startFirstMoveClock() {
             return;
         }
 
-        /* AFATI I BARDHIT */
+       /* LOJA ONLINE - KOHA E PËRBASHKËT */
+
+if (window.currentOnlineRoomCode) {
+
+    if (!window.onlineFirstMoveStartAt) {
+        return;
+    }
+
+            const elapsed = Math.floor(
+                (Date.now() - window.onlineFirstMoveStartAt) / 1000
+            );
+
+            const remaining = Math.max(0, 25 - elapsed);
+
+            if (whiteTurn && !whiteFirstMoveDone) {
+                whiteFirstMoveTime = remaining;
+            }
+
+            if (!whiteTurn && !blackFirstMoveDone) {
+                blackFirstMoveTime = remaining;
+            }
+
+            updateFirstMoveClock();
+
+            if (remaining <= 0) {
+                clearInterval(firstMoveInterval);
+                firstMoveInterval = null;
+                gameOver = true;
+            }
+
+            return;
+        }
+
+        /* LOJA LOKALE - NUMËRIMI EKZISTUES */
+
         if (whiteTurn && !whiteFirstMoveDone) {
+
             if (whiteFirstMoveTime <= 0) {
                 clearInterval(firstMoveInterval);
                 firstMoveInterval = null;
@@ -2012,8 +2222,8 @@ function startFirstMoveClock() {
             updateFirstMoveClock();
         }
 
-        /* AFATI I ZIUT */
         if (!whiteTurn && !blackFirstMoveDone) {
+
             if (blackFirstMoveTime <= 0) {
                 clearInterval(firstMoveInterval);
                 firstMoveInterval = null;
@@ -2091,14 +2301,46 @@ console.log(
                 <circle cx="50" cy="50" r="5" fill="#D4AF37"/>
             </svg>
 
-            <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
-                <span style="color:#ff3333; font-weight:bold;">
-                    KOHA MBAROI!
-                </span>
-                <span style="color:#D4AF37; font-size:28px;">
-                    ${whiteTime <= 0 ? "0–1" : "1–0"}
-                </span>
-            </div>
+     
+<div style="
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+">
+    <div style="
+        color:#D4AF37;
+        font-size:30px;
+        font-weight:bold;
+    ">
+        KOHA MBAROI!
+    </div>
+
+    <div style="
+        width:105px;
+        height:105px;
+        border:4px solid #ff2222;
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:white;
+        font-size:34px;
+        font-weight:bold;
+        box-sizing:border-box;
+    ">
+        ${whiteTime <= 0 ? "0–1" : "1–0"}
+    </div>
+
+    <div style="
+        color:${whiteTime <= 0 ? "#ff3333" : "#00e676"};
+        font-size:25px;
+        font-weight:bold;
+        white-space:nowrap;
+    ">
+        FITON ${whiteTime <= 0 ? "I ZIU" : "I BARDHI"}
+    </div>
+</div>
         </div>
     `;
 
@@ -2245,27 +2487,87 @@ if (pieces[i] !== "") {
     board.appendChild(square);
 }
 
-
-/* MERR FIGURËN PA KOORDINATA */
+ /* MERR FIGURËN PA KOORDINATA */
 
 function getPiece(square) {
     return square.textContent;
 }
+
+
+/* PRANO POZICIONIN NGA LOJA ONLINE */
+
+window.applyOnlineGameState = function (data) {
+
+    if (!data || !Array.isArray(data.board)) return;
+
+    const squares = document.querySelectorAll(".square");
+
+    if (squares.length !== 64 || data.board.length !== 64) return;
+
+    selectedSquare = null;
+
+    squares.forEach(function (square, index) {
+
+        const piece = data.board[index] || "";
+
+        square.textContent = piece;
+
+        square.classList.remove(
+            "white-piece",
+            "black-piece",
+            "king-piece",
+            "selected"
+        );
+
+        if (piece !== "") {
+
+            if ("♔♕♖♗♘♙".includes(piece)) {
+                square.classList.add("white-piece");
+            } else {
+                square.classList.add("black-piece");
+            }
+
+            if (piece === "♔" || piece === "♚") {
+                square.classList.add("king-piece");
+            }
+        }
+    });
+
+    whiteTurn = data.turn === "white";
+
+    moveHistory = data.moveHistory || [];
+
+    lastDoubleStep = data.lastDoubleStep ?? null;
+
+    whiteKingMoved = data.whiteKingMoved;
+    blackKingMoved = data.blackKingMoved;
+
+    whiteFirstMoveDone = data.whiteFirstMoveDone;
+    blackFirstMoveDone = data.blackFirstMoveDone;
+window.onlineFirstMoveStartAt =
+    data.firstMoveStartAt?.toMillis() || null;
+    renderMoveHistory();
+    updateClocks();
+    updateFirstMoveClock();
+};
+
+
 /* BUTONI DHE RREGULLAT - VETËM KOMPJUTER */
 
 
 
-    const rulesButton = document.createElement("button");
-    rulesButton.id = "chessRulesButton";
-    rulesButton.innerHTML = `
-    <img src="Hyjnesha.pgn..jpg"
-         alt="Hyjnesha në Fron"
-         width="50"
-         height="50"
-         style="border:2px solid #d4af37;
-                border-radius:50%;
-                object-fit:cover;
-                box-sizing:border-box;">
+    
+ const rulesButton = document.createElement("button");
+ rulesButton.id = "chessRulesButton";
+ rulesButton.innerHTML = `
+ <img src="Hyjnesha.pgn..jpg"
+ alt="Hyjnesha në Fron"
+ width="50"
+ height="50"
+ style="border:2px solid #d4af37;
+ border-radius:50%;
+ object-fit:cover;
+ box-sizing:border-box;">
 `;
 
     rulesButton.style.cssText = `
@@ -2497,7 +2799,17 @@ async function handleSquareClick(square, index) {
     if (gameOver) {
         return;
     }
-    const squares =
+  if (
+    window.currentOnlineRoomCode &&
+    window.currentOnlineColor &&
+    (
+        (whiteTurn && window.currentOnlineColor !== "white") ||
+        (!whiteTurn && window.currentOnlineColor !== "black")
+    )
+) {
+    return;
+}  
+ const squares =
         Array.from(
             document.querySelectorAll(".square")
         );
@@ -3405,8 +3717,6 @@ if (whiteTurn && !whiteFirstMoveDone) {
 
     updateFirstMoveClock();
 }
-
-
 /* PËRFUNDO LËVIZJEN E PARË TË ZIUT */
 
 if (!whiteTurn && !blackFirstMoveDone) {
@@ -3415,8 +3725,6 @@ if (!whiteTurn && !blackFirstMoveDone) {
 
     updateFirstMoveClock();
 }
-
-
 /* NDËRRO RADHËN */
 
 whiteTurn = !whiteTurn;
@@ -3426,7 +3734,6 @@ document.getElementById("whiteClock")
  document.getElementById("blackClock")
     .classList.toggle("clock-active", !whiteTurn);  
 
-                      
 /* TË DY KANË BËRË LËVIZJEN E PARË */
 
 if (
@@ -3456,7 +3763,23 @@ if (isKingVsKing()) {
 const remiAlert = document.createElement("div");
 
 remiAlert.className = "mat-board-alert";
-remiAlert.innerHTML = '<span style="color:#D4AF37; font-weight:bold">REMI ⚖️</span>';
+remiAlert.innerHTML = `
+    <div style="
+        width:105px;
+        height:105px;
+        border:4px solid #ff2222;
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:white;
+        font-size:34px;
+        font-weight:bold;
+        box-sizing:border-box;
+    ">
+        ½–½
+    </div>
+`;
 
 remiAlert.style.setProperty(
     "transform",
@@ -3473,7 +3796,9 @@ setTimeout(function () {
 }, 5000);
 
     selectedSquare = null;
-
+if (window.publishOnlineGameState) {
+    await window.publishOnlineGameState();
+}
     return;
 }
 /* PASTRO SHAHUN E VJETËR */
@@ -3527,13 +3852,56 @@ if (isCheckmate(whiteTurn)) {
     clearInterval(clockInterval);
     clockInterval = null;
 
-    const board = document.getElementById("board");
-    const matAlert = document.createElement("div");
+   const board = document.getElementById("board");
+const matAlert = document.createElement("div");
 
-    matAlert.className = "mat-board-alert";
-    matAlert.innerHTML = '<span style="color:#ff3333 !important; font-weight:bold; font-size:1.3em">';
-matAlert.innerHTML += '<span style="color:#ff3333">✖ MAT !</span></span>';
+matAlert.className = "mat-board-alert";
 
+const winner = whiteTurn ? "I ZIU" : "I BARDHI";
+const result = whiteTurn ? "0–1" : "1–0";
+const winnerColor = whiteTurn ? "#ff3333" : "#00e676";
+
+matAlert.innerHTML = `
+    <div style="
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:10px;
+    ">
+        <div style="
+            color:#D4AF37;
+            font-size:30px;
+            font-weight:bold;
+        ">
+            MAT!
+        </div>
+
+        <div style="
+            width:105px;
+            height:105px;
+            border:4px solid #ff2222;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:34px;
+            font-weight:bold;
+            box-sizing:border-box;
+        ">
+            ${result}
+        </div>
+
+        <div style="
+            color:${winnerColor};
+            font-size:25px;
+            font-weight:bold;
+            white-space:nowrap;
+        ">
+            FITON ${winner}
+        </div>
+    </div>
+`; 
     matAlert.style.setProperty(
     "transform",
     boardFlipped
@@ -3558,7 +3926,23 @@ matAlert.innerHTML += '<span style="color:#ff3333">✖ MAT !</span></span>';
     const patAlert = document.createElement("div");
 
     patAlert.className = "mat-board-alert";
-    patAlert.innerHTML = '<span style="color:#87CEFA; font-weight:bold">PAT 🤝</span>';
+    patAlert.innerHTML = `
+    <div style="
+        width:105px;
+        height:105px;
+        border:4px solid #ff2222;
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:white;
+        font-size:34px;
+        font-weight:bold;
+        box-sizing:border-box;
+    ">
+        ½–½
+    </div>
+`;
 
     patAlert.style.setProperty(
         "transform",
@@ -3570,14 +3954,18 @@ matAlert.innerHTML += '<span style="color:#ff3333">✖ MAT !</span></span>';
 
     board.appendChild(patAlert);
 
-    setTimeout(function () {
+     setTimeout(function () {
         patAlert.remove();
     }, 5000);
 }
 
+if (window.publishOnlineGameState) {
+    await window.publishOnlineGameState();
 }
 
-function playMoveSound() {
+}
+
+function playMoveSound() { 
 
     const audioContext =
         new (window.AudioContext || window.webkitAudioContext)();
@@ -4614,17 +5002,51 @@ document.getElementById("resignButton").addEventListener(
         const resignAlert = document.createElement("div");
 
         resignAlert.className = "mat-board-alert";
+const resignWinner = whiteTurn ? "I ZIU" : "I BARDHI";
+const resignResult = whiteTurn ? "0–1" : "1–0";
+const resignWinnerColor = whiteTurn ? "#ff3333" : "#00e676";
 
-        resignAlert.innerHTML = `
-            <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
-                <span style="color:#D4AF37; font-weight:bold; font-size:1.3em;">
-                    🏳️ DORËZIM!
-                </span>
-                <span style="color:#D4AF37; font-size:28px;">
-                    ${whiteTurn ? "0–1" : "1–0"}
-                </span>
-            </div>
-        `;
+resignAlert.innerHTML = `
+    <div style="
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:10px;
+    ">
+        <div style="
+            color:#D4AF37;
+            font-size:30px;
+            font-weight:bold;
+        ">
+            DORËZIM!
+        </div>
+
+        <div style="
+            width:105px;
+            height:105px;
+            border:4px solid #ff2222;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:34px;
+            font-weight:bold;
+            box-sizing:border-box;
+        ">
+            ${resignResult}
+        </div>
+
+        <div style="
+            color:${resignWinnerColor};
+            font-size:25px;
+            font-weight:bold;
+            white-space:nowrap;
+        ">
+            FITON ${resignWinner}
+        </div>
+    </div>
+`;
 
         resignAlert.style.setProperty(
             "transform",
@@ -4792,7 +5214,8 @@ renderMoveHistory();
         blackRookRightMoved = false;
     }
 );
-document.getElementById("rulesToggle").addEventListener("click", function () {
+const rulesToggle = document.getElementById("rulesToggle");
+if (rulesToggle) rulesToggle.addEventListener("click", function () {
 const rulesGrid =
     document.querySelector("#chessRules .rules-grid");
 
@@ -4821,21 +5244,26 @@ rulesGrid.classList.toggle("rules-open");
     onAuthStateChanged
   } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-  import {
+
+ import {
     getFirestore,
     doc,
-    setDoc
-  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyA9NwqQFtdXoVuOASYNWw25FfB850lZrhw",
-    authDomain: "cubrelichesskosova.firebaseapp.com",
-    projectId: "cubrelichesskosova",
-    storageBucket: "cubrelichesskosova.firebasestorage.app",
-    messagingSenderId: "1032991189934",
-    appId: "1:1032991189934:web:b12300d23627baaf21f63f",
-    measurementId: "G-GXHD1CFM9X"
-  };
+    getDoc,
+  setDoc,
+    collection,
+    onSnapshot,
+    updateDoc,
+    runTransaction,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyDKzM58e22pHjaSAqi3Aw9nD5o6CA9kg9o",
+  authDomain: "cubreli-chess-kosova.firebaseapp.com",
+  projectId: "cubreli-chess-kosova",
+  storageBucket: "cubreli-chess-kosova.firebasestorage.app",
+  messagingSenderId: "378788854417",
+  appId: "1:378788854417:web:9a97a63e73a06aabfb1d30"
+};
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
@@ -4845,7 +5273,7 @@ rulesGrid.classList.toggle("rules-open");
   window.firebaseAuth = auth;
   window.firebaseDB = db;
 
-  const nameInput = document.getElementById("playerName");
+  const nameInput = document.getElementById("playerRegisterName");
   const emailInput = document.getElementById("playerEmail");
   const passwordInput = document.getElementById("playerPassword");
 
@@ -4943,19 +5371,492 @@ console.log("REGJISTRIMI: po provohet lidhja me Firebase");
     }
   });
 
-  onAuthStateChanged(auth, (user) => {
+  onAuthStateChanged(auth, async (user) => {
     if (user) {
-      registerBtn.style.display = "none";
-      loginBtn.style.display = "none";
-      logoutBtn.style.display = "inline-block";
-      showMessage("Je i kyçur në llogari! ♟️", "#55dd77");
+        registerBtn.style.display = "none";
+        loginBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+
+        try {
+            const playerRef = doc(db, "players", user.uid);
+            const playerSnap = await getDoc(playerRef);
+
+            let name = "LOJTARI";
+
+            if (playerSnap.exists()) {
+                name = playerSnap.data().name || "LOJTARI";
+            }
+
+            window.currentPlayerName = name;
+
+            const profileName =
+                document.getElementById("playerName");
+
+            if (profileName) {
+                profileName.textContent = name;
+            }
+
+            showMessage("Je i kyçur si " + name + "! ♟️", "#55dd77");
+
+        } catch (error) {
+            console.error("Gabim gjatë leximit të emrit:", error);
+            showMessage("Nuk u lexua emri nga Firestore.", "#ff5555");
+        }
+
     } else {
-      registerBtn.style.display = "inline-block";
-      loginBtn.style.display = "inline-block";
-      logoutBtn.style.display = "none";
+        registerBtn.style.display = "inline-block";
+        loginBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+
+        window.currentPlayerName = "";
+
+        const profileName =
+            document.getElementById("playerName");
+
+        if (profileName) {
+            profileName.textContent = "LOJTARI";
+        }
     }
-  });
+});
 console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
+</script>
+<button id="onlineChessButton" style="
+    position:fixed;
+    left:200px;
+    top:12%;
+    transform:translateY(-50%);
+    z-index:99999;
+    width:52px;
+    height:52px;
+    padding:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#171717;
+    color:white;
+    border:2px solid #D4AF37;
+    border-radius:9px;
+    font-size:29px;
+    line-height:1;
+    cursor:grab;
+    touch-action:none;
+">
+    <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 23 L32 7 L59 23 Z" fill="#D4AF37" stroke="#D4AF37" stroke-width="2"/>
+        <path d="M9 25 H55 V30 H9 Z" fill="#D4AF37"/>
+        <g fill="#eeeeee" stroke="#D4AF37" stroke-width="1.5">
+            <rect x="12" y="31" width="7" height="23"/>
+            <rect x="24.5" y="31" width="7" height="23"/>
+            <rect x="37" y="31" width="7" height="23"/>
+            <rect x="49" y="31" width="5" height="23"/>
+        </g>
+        <path d="M7 55 H57 V60 H7 Z" fill="#D4AF37"/>
+    </svg>
+</button>
+<script>
+(function () {
+    const btn = document.getElementById("onlineChessButton");
+
+    let offsetX = 0;
+    let offsetY = 0;
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+    let moved = false;
+
+    const panel = document.createElement("div");
+    panel.id = "onlineChessMenu";
+    panel.style.cssText = `
+        display:none;
+        position:fixed;
+        z-index:100000;
+        width:240px;
+        padding:14px;
+        background:#171717;
+        color:white;
+        border:2px solid #D4AF37;
+        border-radius:10px;
+        box-sizing:border-box;
+        text-align:center;
+    `;
+
+    panel.innerHTML = `
+    <div id="onlineMainChoices">
+        <button id="openRegisterChoice" style="width:100%;padding:11px;margin-bottom:9px;">
+            🆔 REGJISTROHU
+        </button>
+
+        <button id="openOnlineChoice" style="width:100%;padding:11px;">
+            🎯 LOJA ONLINE
+        </button>
+    </div>
+
+    <div id="onlineGameOptions" style="display:none;">
+        <button id="backToOnlineChoices" style="width:100%;padding:8px;margin-bottom:10px;">
+            ← KTHEHU
+        </button>
+
+        <button id="createOnlineGame" style="width:100%;padding:10px;margin-bottom:10px;">
+            KRIJO LOJË ONLINE
+        </button>
+
+        <input id="onlineRoomCode"
+            type="text"
+            placeholder="KODI I LOJËS"
+            style="width:95%;padding:9px;box-sizing:border-box;margin-bottom:10px;">
+
+        <button id="joinOnlineGame" style="width:100%;padding:10px;">
+            BASHKOHU NË LOJË
+        </button>
+
+        <p id="onlineGameMessage"></p>
+    </div>
+`;
+
+    document.body.appendChild(panel);
+
+    function openPanel() {
+        const r = btn.getBoundingClientRect();
+
+        panel.style.left = Math.min(
+            r.right + 8,
+            window.innerWidth - 250
+        ) + "px";
+
+        panel.style.top = Math.max(
+            8,
+            Math.min(r.top, window.innerHeight - 190)
+        ) + "px";
+
+        panel.style.display =
+            panel.style.display === "none" ? "block" : "none";
+    }
+
+    btn.addEventListener("pointerdown", function (e) {
+        const r = btn.getBoundingClientRect();
+
+        offsetX = e.clientX - r.left;
+        offsetY = e.clientY - r.top;
+
+        startX = e.clientX;
+        startY = e.clientY;
+        dragging = true;
+        moved = false;
+
+        btn.style.transform = "none";
+        btn.setPointerCapture(e.pointerId);
+        e.preventDefault();
+    });
+
+    btn.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+
+        if (Math.abs(e.clientX - startX) > 5 ||
+            Math.abs(e.clientY - startY) > 5) {
+            moved = true;
+        }
+
+        if (!moved) return;
+
+        const x = Math.max(0, Math.min(
+            window.innerWidth - btn.offsetWidth,
+            e.clientX - offsetX
+        ));
+
+        const y = Math.max(0, Math.min(
+            window.innerHeight - btn.offsetHeight,
+            e.clientY - offsetY
+        ));
+
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    });
+
+    btn.addEventListener("pointerup", function () {
+        dragging = false;
+
+        if (!moved) {
+            openPanel();
+        }
+
+        btn.style.cursor = "grab";
+    });
+
+    btn.addEventListener("pointercancel", function () {
+        dragging = false;
+        btn.style.cursor = "grab";
+    });
+document.getElementById("openRegisterChoice")
+    .addEventListener("click", function () {
+        panel.style.display = "none";
+        document.getElementById("openPlayerAccount").click();
+    });
+
+document.getElementById("openOnlineChoice")
+    .addEventListener("click", function () {
+        document.getElementById("onlineMainChoices").style.display = "none";
+        document.getElementById("onlineGameOptions").style.display = "block";
+    });
+
+document.getElementById("backToOnlineChoices")
+    .addEventListener("click", function () {
+        document.getElementById("onlineGameOptions").style.display = "none";
+        document.getElementById("onlineMainChoices").style.display = "block";
+    });
+ /* DËGJO NDRYSHIMET E LOJËS ONLINE */
+
+let stopOnlineRoomListener = null;
+
+async function listenToOnlineRoom(roomCode) {
+
+    const { doc, onSnapshot } = await import(
+        "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+    );
+
+    if (stopOnlineRoomListener) {
+        stopOnlineRoomListener();
+        stopOnlineRoomListener = null;
+    }
+
+    const roomRef = doc(
+        window.firebaseDB,
+        "games",
+        roomCode
+    );
+
+    stopOnlineRoomListener = onSnapshot(
+        roomRef,
+        function (roomSnap) {
+
+            if (!roomSnap.exists()) return;
+
+            const data = roomSnap.data();
+
+            if (typeof window.applyOnlineGameState === "function") {
+                window.applyOnlineGameState(data);
+            }
+
+            if (data.whiteName) {
+                document.getElementById("whitePlayerName").textContent =
+                    data.whiteName;
+            }
+
+            if (data.blackName) {
+                document.getElementById("blackPlayerName").textContent =
+                    data.blackName;
+            }
+        },
+        function (error) {
+            console.error("Gabim në dëgjimin e lojës:", error);
+        }
+    );
+}  
+   
+/* DËRGO POZICIONIN NË FIREBASE */
+
+window.publishOnlineGameState = async function () {
+
+    if (!window.currentOnlineRoomCode) return;
+
+    try {
+
+        const { doc, updateDoc, serverTimestamp } = await import(
+            "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+        );
+
+        const squares = Array.from(
+            document.querySelectorAll(".square")
+        );
+
+        if (squares.length !== 64) return;
+
+        await updateDoc(
+            doc(
+                window.firebaseDB,
+                "games",
+                window.currentOnlineRoomCode
+            ),
+            {
+                board: squares.map(square => square.textContent),
+                turn: whiteTurn ? "white" : "black",
+                moveHistory: moveHistory,
+                lastDoubleStep: lastDoubleStep ?? null,
+                whiteKingMoved: whiteKingMoved,
+                blackKingMoved: blackKingMoved,
+                whiteFirstMoveDone: whiteFirstMoveDone,
+blackFirstMoveDone: blackFirstMoveDone,
+
+...(whiteFirstMoveDone && !blackFirstMoveDone
+    ? { firstMoveStartAt: serverTimestamp() }
+    : {})
+            }
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Gabim gjatë dërgimit të lëvizjes:",
+            error
+        );
+
+    }
+}; 
+ document.getElementById("createOnlineGame")
+    .addEventListener("click", async function () {
+
+        const message = document.getElementById("onlineGameMessage"); 
+
+        try {
+            const user = window.firebaseAuth?.currentUser;
+            const db = window.firebaseDB;
+            const name = (window.currentPlayerName || "").trim();
+
+            if (!user) {
+                throw new Error("Duhet të kyçesh në llogarinë tënde.");
+            }
+
+            if (!name || name === "LOJTARI") {
+                throw new Error("Nuk u gjet emri i lojtarit.");
+            }
+
+            const {
+                doc,
+                setDoc,
+                serverTimestamp
+            } = await import(
+                "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+            );
+
+            const characters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let roomCode = "";
+
+            for (let i = 0; i < 6; i++) {
+                roomCode += characters[
+                    Math.floor(Math.random() * characters.length)
+                ];
+            }
+
+            const roomRef = doc(db, "games", roomCode);
+
+            await setDoc(roomRef, {
+                roomCode: roomCode,
+                whiteUid: user.uid,
+                whiteName: name,
+                blackUid: null,
+                blackName: null,
+                status: "waiting",
+fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+turn: "white",
+
+board: Array.from(
+    document.querySelectorAll(".square")
+).map(square => square.textContent),
+
+moveHistory: [],
+
+lastDoubleStep: null,
+
+whiteKingMoved: false,
+blackKingMoved: false,
+
+whiteFirstMoveDone: false,
+blackFirstMoveDone: false,
+
+createdAt: serverTimestamp()
+            });
+
+            window.currentOnlineRoomCode = roomCode;
+window.currentOnlineColor = "white";
+await listenToOnlineRoom(roomCode);           
+         document.getElementById("whitePlayerName").textContent = name;
+
+            message.textContent =
+                "LOJA U KRIJUA! KODI: " + roomCode +
+                " — Prit lojtarin tjetër.";
+
+        } catch (error) {
+            console.error("Gabim gjatë krijimit të lojës:", error);
+            message.textContent = "Gabim: " + error.message;
+        }
+    });
+
+
+document.getElementById("joinOnlineGame")
+    .addEventListener("click", async function () {
+
+        const message = document.getElementById("onlineGameMessage");
+
+        try {
+            const user = window.firebaseAuth?.currentUser;
+            const db = window.firebaseDB;
+            const name = (window.currentPlayerName || "").trim();
+
+            if (!user) {
+                throw new Error("Duhet të kyçesh në llogarinë tënde.");
+            }
+
+            if (!name || name === "LOJTARI") {
+                throw new Error("Nuk u gjet emri i lojtarit.");
+            }
+
+            const code = document.getElementById("onlineRoomCode")
+                .value.trim().toUpperCase();
+
+            if (!/^[A-Z0-9]{6}$/.test(code)) {
+                throw new Error("Shkruaj një kod me 6 karaktere.");
+            }
+
+            const {
+    doc,
+    getDoc,
+    updateDoc,
+    serverTimestamp
+} = await import(
+                "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js"
+            );
+
+            const roomRef = doc(db, "games", code);
+            const roomSnap = await getDoc(roomRef);
+
+            if (!roomSnap.exists()) {
+                throw new Error("Kjo lojë nuk ekziston.");
+            }
+
+            const room = roomSnap.data();
+
+            if (room.status !== "waiting" || room.blackUid !== null) {
+                throw new Error("Kjo lojë nuk pret më lojtarë.");
+            }
+
+            if (room.whiteUid === user.uid) {
+                throw new Error("Ti e ke krijuar këtë lojë.");
+            }
+
+ await updateDoc(roomRef, {
+    blackUid: user.uid,
+    blackName: name,
+    status: "active",
+    firstMoveStartAt: serverTimestamp()
+});
+
+window.currentOnlineRoomCode = code;
+window.currentOnlineColor = "black";
+await listenToOnlineRoom(code);            
+document.getElementById("whitePlayerName").textContent =
+room.whiteName;
+
+document.getElementById("blackPlayerName").textContent =
+name;
+
+message.textContent =
+"U BASHKOVE NË LOJË! KODI: " + code;
+
+        } catch (error) {
+            console.error("Gabim gjatë bashkimit në lojë:", error);
+            message.textContent = "Gabim: " + error.message;
+        }
+    }); 
+})();
 </script>
 </body>
 </html>
