@@ -80,6 +80,7 @@ transform: none;
     align-items: flex-start;
     gap: 5px;
     margin: 18px 0 18px 150px;
+    position: relative;
 }
 
 
@@ -1807,9 +1808,9 @@ justify-content: center !important;
 /* BUTONI MENAXHIMI - VETËM KOMPJUTER */
 @media (min-width: 601px) {
     #gameManagementButton {
-     position: fixed;
-     left: calc(50% -  300px);
-     top: 82%;
+     position: absolute;
+     left: calc(50% - 320px);
+     top: 109.5%;
      translate: 15px 0;
      transform: translateY(-50%);
      z-index: 99999;
@@ -1819,14 +1820,20 @@ justify-content: center !important;
  /* BUTONI MENAXHIMI - VETËM TELEFON */
 @media (max-width: 600px) {
     #gameManagementButton {
-        position: fixed;
+       position: absolute; 
         left: 10px;
-        top: 52%;
+        top: 51.5%;
         transform: translateY(-50%);
         z-index: 99999;
     }
 }
-
+/* ONLINE CHESS - VETËM TELEFON */
+@media (max-width: 600px) {
+    #onlineChessButton {
+        left: 10px !important;
+        top: 14.5% !important;
+    }
+}
 </style>
 </head>
 <body>
@@ -1954,7 +1961,7 @@ border-radius:12px;
             align-items:center;
             justify-content:center;
         ">
-    <img src="Golden Knight Settings Icon (1).png"
+    <img src="Golden_Knight_Settings_Icon_Cropped (1).png"
          alt="Menaxhimi i lojës"
          style="width:100%;height:100%;object-fit:contain;">
 </button>
@@ -5201,7 +5208,91 @@ renderMoveHistory();
         blackRookRightMoved = false;
     }
 );
-const rulesToggle = document.getElementById("rulesToggle");
+/* MENAXHIMI I LOJËS */
+
+const gameManagementButton =
+    document.getElementById("gameManagementButton");
+
+const gameManagementMenu = document.createElement("div");
+
+gameManagementMenu.id = "gameManagementMenu";
+
+gameManagementMenu.style.cssText = `
+    display:none;
+    position:fixed;
+    z-index:100000;
+    width:245px;
+    padding:12px;
+    background:#171717;
+    border:2px solid #D4AF37;
+    border-radius:10px;
+    box-sizing:border-box;
+    color:white;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.6);
+`;
+
+gameManagementMenu.innerHTML = `
+    <div style="
+        color:#D4AF37;
+        font-size:18px;
+        font-weight:bold;
+        padding:8px;
+        border-bottom:1px solid #D4AF37;
+        margin-bottom:8px;
+    ">
+        MENAXHIMI I LOJËS
+    </div>
+
+    <div style="padding:12px;border-bottom:1px solid #555;">
+        KUNDËRSHTARI I RI
+    </div>
+
+    <div style="padding:12px;border-bottom:1px solid #555;">
+        REVANSH
+    </div>
+
+    <div style="padding:12px;border-bottom:1px solid #555;">
+        HISTORIKU I NDESHJEVE
+    </div>
+
+    <div style="padding:12px;color:#ff7777;">
+        ANULO LOJËN
+    </div>
+`;
+
+document.body.appendChild(gameManagementMenu);
+
+gameManagementButton.addEventListener("click", function () {
+
+    if (gameManagementMenu.style.display === "block") {
+        gameManagementMenu.style.display = "none";
+        return;
+    }
+
+    const r = gameManagementButton.getBoundingClientRect();
+
+    gameManagementMenu.style.left =
+        Math.min(r.right + 8, window.innerWidth - 253) + "px";
+
+    /* SHFAQE PËRKOHËSISHT PËR MATJEN E LARTËSISË */
+    gameManagementMenu.style.visibility = "hidden";
+    gameManagementMenu.style.display = "block";
+
+    const menuHeight = gameManagementMenu.offsetHeight;
+
+    /* VENDOSE SIPËR BUTONIT */
+    let menuTop = r.top - menuHeight - 8;
+
+    if (menuTop < 8) {
+        menuTop = 8;
+    }
+
+    gameManagementMenu.style.top = menuTop + "px";
+
+    gameManagementMenu.style.visibility = "visible";
+});
+ const rulesToggle = document.getElementById("rulesToggle");
 if (rulesToggle) rulesToggle.addEventListener("click", function () {
 const rulesGrid =
     document.querySelector("#chessRules .rules-grid");
@@ -5409,8 +5500,8 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
 </script>
 <button id="onlineChessButton" style="
     position:fixed;
-    left:200px;
-    top:12%;
+    left:210px;
+    top:12.5%;
     transform:translateY(-50%);
     z-index:99999;
     width:52px;
@@ -5519,60 +5610,9 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
             panel.style.display === "none" ? "block" : "none";
     }
 
-    btn.addEventListener("pointerdown", function (e) {
-        const r = btn.getBoundingClientRect();
-
-        offsetX = e.clientX - r.left;
-        offsetY = e.clientY - r.top;
-
-        startX = e.clientX;
-        startY = e.clientY;
-        dragging = true;
-        moved = false;
-
-        btn.style.transform = "none";
-        btn.setPointerCapture(e.pointerId);
-        e.preventDefault();
-    });
-
-    btn.addEventListener("pointermove", function (e) {
-        if (!dragging) return;
-
-        if (Math.abs(e.clientX - startX) > 5 ||
-            Math.abs(e.clientY - startY) > 5) {
-            moved = true;
-        }
-
-        if (!moved) return;
-
-        const x = Math.max(0, Math.min(
-            window.innerWidth - btn.offsetWidth,
-            e.clientX - offsetX
-        ));
-
-        const y = Math.max(0, Math.min(
-            window.innerHeight - btn.offsetHeight,
-            e.clientY - offsetY
-        ));
-
-        btn.style.left = x + "px";
-        btn.style.top = y + "px";
-    });
-
-    btn.addEventListener("pointerup", function () {
-        dragging = false;
-
-        if (!moved) {
-            openPanel();
-        }
-
-        btn.style.cursor = "grab";
-    });
-
-    btn.addEventListener("pointercancel", function () {
-        dragging = false;
-        btn.style.cursor = "grab";
-    });
+   btn.addEventListener("click", function () {
+    openPanel();
+});
 document.getElementById("openRegisterChoice")
     .addEventListener("click", function () {
         panel.style.display = "none";
