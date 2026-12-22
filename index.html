@@ -1093,6 +1093,7 @@ top: 25px;
     }
 
     #gameArea {
+        position: relative !important;
         display: flex !important;
         flex-direction: row !important;
         align-items: flex-start !important;
@@ -1834,7 +1835,8 @@ justify-content: center !important;
         top: 14.5% !important;
     }
 }
-</style>
+
+ </style>
 </head>
 <body>
 <h1 class="main-title">
@@ -5500,8 +5502,8 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
 </script>
 <button id="onlineChessButton" style="
     position:fixed;
-    left:210px;
-    top:12.5%;
+    left:290px;
+    top:9.5%;
     transform:translateY(-50%);
     z-index:99999;
     width:52px;
@@ -5516,8 +5518,8 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
     border-radius:9px;
     font-size:29px;
     line-height:1;
-    cursor:grab;
-    touch-action:none;
+    cursor:pointer;
+   
 ">
     <svg viewBox="0 0 64 64" width="34" height="34" xmlns="http://www.w3.org/2000/svg">
         <path d="M5 23 L32 7 L59 23 Z" fill="#D4AF37" stroke="#D4AF37" stroke-width="2"/>
@@ -5534,13 +5536,29 @@ console.log("CUBRELI CHESS KOSOVA - Firebase Connected!");
 <script>
 (function () {
     const btn = document.getElementById("onlineChessButton");
+ // POZICIONI I BUTONIT - I LIDHUR ME TABELEN
+    const gameArea = document.getElementById("gameArea");
 
-    let offsetX = 0;
-    let offsetY = 0;
-    let startX = 0;
-    let startY = 0;
-    let dragging = false;
-    let moved = false;
+    if (gameArea && window.innerWidth > 600) {
+        const initialArea = gameArea.getBoundingClientRect();
+        const initialButton = getComputedStyle(btn);
+
+        const offsetX = parseFloat(initialButton.left) - initialArea.left;
+        const offsetY = parseFloat(initialButton.top) - initialArea.top;
+
+        function positionOnlineButton() {
+            if (window.innerWidth <= 600) return;
+
+            const area = gameArea.getBoundingClientRect();
+
+            btn.style.left = (area.left + offsetX) + "px";
+            btn.style.top = (area.top + offsetY) + "px";
+        }
+
+        window.addEventListener("resize", positionOnlineButton);
+        document.addEventListener("fullscreenchange", positionOnlineButton);
+    }
+ 
 
     const panel = document.createElement("div");
     panel.id = "onlineChessMenu";
